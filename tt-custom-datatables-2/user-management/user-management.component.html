@@ -1,0 +1,95 @@
+<div class="user-management">
+    <div class="header">
+        <div class="navbar custom-navbar">
+            <div class="nav-item">
+                <a class="nav-link" [ngClass]="{ active: selectedTab === 'usersList' }"
+                    (click)="selectedTab = 'usersList'; getTableData()">
+                    <i class="icon bi bi-people"></i> Users List
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a class="nav-link" [ngClass]="{ active: selectedTab === 'teams' }" (click)="selectedTab = 'teams'; getTeamTableData()">
+                    <i class="icon bi bi-person-add"></i> Teams
+                </a>
+            </div>
+        </div>
+
+        @switch (selectedTab) { @case ("usersList") {
+        <div class="controls">
+            <div class="gbl-search me-2 mb-2">
+                <input type="text" placeholder="Search" class="search-input" (input)="search($event)"/>
+                <i class="bi bi-search search-icon"></i>
+            </div>
+
+            <button class="btn gbl-icon-content-btn mb-2" (click)="openEnd(content)">
+                <i class="bi bi-plus-lg"></i> New User
+            </button>
+        </div>
+        } @case ("teams") {
+        <div class="controls">
+            <app-singleselect-dropdown class="filter-select me-2 mb-2" [style.width]="'220px'" titleName="Team"
+                [items]="teamList" [(ngModel)]="commonModel"
+                (selectedData)="sendData($event)"></app-singleselect-dropdown>
+
+            <button class="btn gbl-icon-content-btn mb-2" (click)="openEnd(content)">
+                <i class="bi bi-plus-lg"></i> New Team
+            </button>
+        </div>
+        } @default { } }
+    </div>
+
+    <div class="content">
+        @switch (selectedTab) { @case ("usersList") {
+        <div class="task-wrap mt-2">
+            <app-data-table #dataTable [DTConfig]="DTConfig" (selectedRow)="onSelectedRow($event, 'user')"></app-data-table>
+            <app-delete-confirmation-modal (deleteEmitter)="deleteTableRow($event)"
+                #deleteConfirmationModalComponent></app-delete-confirmation-modal>
+        </div>
+        } @case ("teams") {
+            <div class="col-lg-12 col-md-12 col-sm-12 h-100">
+            <div class="col-lg-12 col-md-12 col-sm-12 h-50 team">
+                <app-teams (outputEventEmitter)="getAllTeams()" class="mt-1"></app-teams>
+            </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 h-50 team-table-wrap mt-2">
+                    <!-- searchkey not in SP-->
+                    <!-- <div class="gbl-search team-search text-end">
+                        <input type="text" placeholder="Search" class="search-input" (input)="searchTeam($event)" />
+                        <i class="bi bi-search search-icon"></i>
+                    </div> -->
+                    <app-data-table  #dataTable [DTConfig]="DTConfig" (selectedRow)="onSelectedRow($event, 'team')"></app-data-table>
+                    <app-delete-confirmation-modal (deleteEmitter)="deleteTeamTableRow($event)"
+                        #deleteConfirmationModalComponent></app-delete-confirmation-modal>
+                </div>
+            </div>
+        } @default { } }
+    </div>
+</div>
+<ng-template #content let-offcanvas>
+    <div class="offcanvas-container">
+        <form [formGroup]="userManagmentForm" (submit)="selectedTab == 'usersList' ? onSubmit($event) : createTeam()" class="form-content">
+            <div class="offcanvas-header">
+                @if(selectedTab === "usersList"){
+                <h4 class="gbl-title">{{ clickedByUserAction }} User</h4>
+                }@else{
+                <h4 class="gbl-title">{{ clickedByUserAction }} Team</h4>
+                }
+                <button type="button" class="btn-close" aria-label="Close"
+                    (click)="offcanvas.dismiss('Cross click')"></button>
+            </div>
+            <div class="offcanvas-body">
+                @if (selectedTab == 'usersList') {
+                <app-add-user [isDisabled]="isDisabled" [roleList]="roleList" formGroupName="userInfo"></app-add-user>
+                } @else {
+                <app-add-teams [selectedData]="selectedUserItem" (outputEventEmitter)="getAllTeams(); getTeamTableData()" #teamForm></app-add-teams>
+                }
+            </div>
+            @if(clickedByUserAction != actionView){
+            <div class="offcanvas-footer">
+                <button type="submit"
+                    class="btn gbl-icon-content-btn">{{clickedByUserAction === actionEdit ? 'Update' : 'Save'}} </button>
+            </div>
+            }
+        </form>
+    </div>
+</ng-template>

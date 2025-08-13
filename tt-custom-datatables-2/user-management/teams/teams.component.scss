@@ -1,0 +1,94 @@
+$teamUserHeaderHeight: 70px;
+
+.team {
+    & .team-users {
+        background-color: var(--bs-white);
+        border-radius: 10px;
+        height: 100%;
+
+        & .team-users-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: $teamUserHeaderHeight;
+            padding: 20px;
+
+            @media (max-width: 767.98px) {
+                display: block;
+            }
+
+            &-title {
+                color: var(--bs-primary);
+                font-weight: 500;
+            }
+        }
+
+        & .team-users-content {
+            padding: 20px;
+            height: calc(100% - ($teamUserHeaderHeight ));
+            overflow-y: auto;
+
+            .user-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                .list-item,
+                [cdkDrag] {
+                    border: 1px solid var(--bs-gray-200);
+                    background-color: var(--bs-white);
+                    border-radius: 5px;
+                    padding: 10px;
+
+                    display: flex;
+                    align-items: center;
+
+                    font-weight: 500;
+
+                    &:not(:last-child) {
+                        margin-bottom: 10px;
+                    }
+
+                    .user-name {
+                        font-size: 0.85rem;
+                        margin: 0;
+                    }
+                }
+
+
+            }
+
+        }
+    }
+}
+
+/* Style for the dragged item (the item being moved) */
+.cdk-drag-preview {
+    border: 1px solid var(--bs-gray-200);
+    background-color: var(--bs-white);
+    border-radius: 5px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    /* Add shadow for better visibility */
+
+    & .user-name {
+        margin-bottom: 0;
+    }
+}
+
+/* Style for the placeholder (where the item was) */
+.cdk-drag-placeholder {
+    opacity: 0.5;
+    background-color: var(--bs-gray-200);
+    border-radius: 5px;
+    height: 40px;
+    /* Adjust to match your item height */
+    border: 1px dashed var(--bs-gray-400);
+}
+
+.cdk-drag-animating {
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}

@@ -1,0 +1,150 @@
+<div class="new-interview-schedule-wrap">
+  <form [formGroup]="form">
+    <div class="row">
+      <div class="col-12 mb-2">
+        <label for="applicant" class="form-label">Applicant</label>
+        <input type="text" class="form-control form-input" id="Applicant-name" placeholder="Enter Applicant Name" 
+        formControlName="applicant_name">
+        <input type="text" class="form-control form-input" id="Applicant-name" placeholder="Enter Applicant Name" 
+        formControlName="applicant_id" hidden>
+        <!-- <app-singleselect-dropdown id="applicant" titleName="Applicant" [items]="applicantList"
+          formControlName="applicant"></app-singleselect-dropdown> -->
+      </div>
+
+      <div class="col-12 mb-2">
+        <label for="interviewer-name" class="form-label">Interviewer Name</label>
+        <input type="text" class="form-control form-input" id="interviewer-name" placeholder="Enter Interviewer Name"
+          formControlName="interviewer_name"
+          [ngClass]="{
+            'is-invalid':
+            scheduleFormControl['interviewer_name'].invalid &&
+            scheduleFormControl['interviewer_name'].touched
+          }">
+          <div class="invalid-feedback">Interviewer Name is required</div>
+      </div>
+
+      <div class="col-12 mb-2">
+        <label for="subject" class="form-label">Subject</label>
+        <textarea rows="2" class="form-control gbl-textarea" id="subject" placeholder="Enter Subject"
+        formControlName="subject"
+        [ngClass]="{
+          'is-invalid':
+          scheduleFormControl['subject'].invalid &&
+          scheduleFormControl['subject'].touched
+        }"
+        ></textarea>
+        <div class="invalid-feedback">Subject is required</div>
+      </div>
+
+      <div class="col-6 mb-3">
+        <label for="interviewer-name" class="form-label">Cc</label>
+        <input type="text" class="form-control form-input" id="interviewer-name" placeholder="Enter CC"
+          formControlName="email_cc"
+          [ngClass]="{
+            'is-invalid':
+            scheduleFormControl['email_cc'].invalid &&
+            scheduleFormControl['email_cc'].touched
+          }">
+          <div class="invalid-feedback">CC is required</div>
+      </div>
+    <!-- new -->
+    <div class="col-6">
+      <label for="schedule-from-time" class="form-label">Interview Mode</label>
+      <app-singleselect-dropdown id="schedule-from-time" titleName="Interview Mode" [items]="interviewMode"
+        formControlName="interview_mode"
+        ></app-singleselect-dropdown>
+    </div>
+      <div class="col-6 mb-3">
+        <label for="interviewer-name" class="form-label">Interview Link</label>
+        <input type="text" class="form-control form-input" id="interviewer-name" placeholder="Interview Link"
+          formControlName="interview_links"
+          [ngClass]="{
+            'is-invalid':
+            scheduleFormControl['interview_links'].invalid &&
+            scheduleFormControl['interview_links'].touched
+          }">
+          <div class="invalid-feedback">Interview Link is required</div>
+      </div>
+      <div class="col-6 mb-3">
+        <label for="interviewer-name" class="form-label">Client Name</label>
+        <input type="text" class="form-control form-input" id="interviewer-name" placeholder="Client Name"
+          formControlName="client_name"
+          [ngClass]="{
+            'is-invalid':
+            scheduleFormControl['client_name'].invalid &&
+            scheduleFormControl['client_name'].touched
+          }">
+          <div class="invalid-feedback">Client Name is required</div>
+      </div>
+
+      <div class="col-12 mb-2">
+        <div class="data-time-wrap">
+          <div class="header-wrap p-3">
+            <label for="subject" class="form-label mb-0"><i class="bi bi-clock me-2"></i> Date & Time</label>
+            <span class="time-zone">Time Zone</span>
+          </div>
+          <div class="content-wrap p-3">
+            <div class="row">
+              <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                <label for="schedule-date" class="form-label">Schedule date</label>
+                <input type="date" class="form-control form-input" id="schedule-date" placeholder="Enter Schedule date"
+                [ngClass]="{
+                  'is-invalid':
+                  scheduleFormControl['scheduleDate'].invalid &&
+                  scheduleFormControl['scheduleDate'].touched
+                }"
+                formControlName="scheduleDate">
+                <div class="invalid-feedback">Schedule Date is required</div>
+              </div>
+              <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                <label for="schedule-from-time" class="form-label">Schedule From Time</label>
+                <app-singleselect-dropdown id="schedule-from-time" titleName="From Time" [items]="timeList"
+                  formControlName="fromdate_time"
+                  ></app-singleselect-dropdown>
+              </div>
+
+              <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                <label for="schedule-to-time" class="form-label">Schedule To Time</label>
+                <app-singleselect-dropdown id="schedule-to-time" titleName="To Time" [items]="timeList"
+                  formControlName="todate_time">
+                </app-singleselect-dropdown>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 mb-2">
+        <div class="form-check mb-0">
+          <input class="form-check-input" type="checkbox" formControlName="interview_status">
+          <label class="form-label mb-0" for="flexCheckDefault"> Notify candidate </label>
+        </div>
+      </div>
+      <div class="col-6 mb-2">
+        <div class="form-check mb-0">
+          <input class="form-check-input" type="checkbox" formControlName="notify_interviewer">
+          <label class="form-label mb-0" for="flexCheckDefault"> Notify Interviewer </label>
+        </div>
+      </div>
+
+      <div class="col-6 mb-3 mt-2">
+        <label for="schedule-from-time" class="form-label">Interview Status</label>
+        <app-singleselect-dropdown id="schedule-from-time" titleName="Interview Status" [items]="interviewStatus"
+          formControlName="interview_status"
+          ></app-singleselect-dropdown>
+      </div>
+
+      <div class="col-6 mb-3 mt-2">
+        <label for="uploadFile" class="text-muted form-label">Upload Document</label>
+        <div class="upload-container">
+          <div class="form-input-file-upload">
+            <input type="file"  accept=".doc,.docx,.pdf"  class="form-control form-input-file" formControlName="resume"
+              (change)="onFileSelectedDoc($event)">
+            <i class="bi bi-trash3 delete-icon" (click)="$event.stopPropagation(); removeFile()"></i>
+          </div>
+            <button class="btn btn-sm btn-upload" (click)="onUpload()">Upload</button>
+          </div>
+      </div>
+    </div>
+  </form>
+</div>

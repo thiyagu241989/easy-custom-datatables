@@ -1,0 +1,280 @@
+<div class="data-table">
+  @if (!(config.filters?.hideSearch && config.filters?.hideDateRange  && config.filters?.hideStatusFilter && config.filters?.hideDownload ) ) {
+    <div class="data-table-filter-top d-none">
+     
+      <div class="left-section me-3">
+        @if (!(config.filters?.hideSearch)) {
+          <div class="filter-input search-input input-group me-3">
+            <span class="input-group-text prefix" id="tablesearch-icon"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control" id="tablesearch" aria-describedby="tablesearch-icon" #searchTerm  (input)="onSearchChanged(searchTerm.value)" >
+          </div>
+        }
+        @if (!(config.filters?.hideDateRange)) {
+          <div class="filter-input date-range-input input-group prefix-suffix">
+            <input
+            type="text"
+            id="rangeCalendarAutoLeft"
+            class="form-control"
+            readonly
+            ngxDaterangepickerBootstrap
+            (datesUpdated)="datesUpdatedRange($event)"
+            
+            aria-describedby="rangeCalendarAutoLeftDesc"
+          />
+          <span class="input-group-text suffix" id="tablesearch-icon"><i class="bi bi-calendar3"></i></span>
+          </div>
+        }
+      </div>
+     <div class="right-section">
+      @if (!(config.filters?.hideStatusFilter)) {
+        <div class="filter-input status-input me-3 d-flex align-items-center">
+          <label for="" class="me-2">{{this.config.filters?.statusFilter?.label || 'Status'}}</label>
+          <ng-select [items]="filterItems" [multiple]="true" bindLabel="value" [closeOnSelect]="false"  bindValue="key" (change)="onStausFilterChange($event)">
+          </ng-select>
+        </div>
+      }
+      @if (!(config.filters?.hideDownload)) {
+        <button type="button" class="btn btn-outline-secondary filter-input download-input">
+          <i class="bi bi-download"></i>
+        </button>
+      }
+
+     </div>
+    </div> 
+  }
+  <div class="table-responsive">
+    <table class="table text-nowrap">
+        <thead>
+          <tr>
+            <!-- <th>
+              <input type="checkbox" (change)="onChangeCheckAll($event)" >
+            </th> -->
+            @for (column of this.config.columns; track $index) {
+              <th class="th-color"  scope="col" (click)="onColumnSort(column.property)">
+                {{column?.name}}
+                
+                <span  class="sortedarrow" [ngClass]="{'show': column.isSortable && sortColumn.column === column.property}" >
+                  @if (sortColumn.type === 'asc') {
+                    <i class="bi bi-arrow-up"></i>
+                  } @else {
+                    <i class="bi bi-arrow-down"></i>
+                  }
+                </span>
+              
+                <span class="sortplaceholder" [ngClass]="{'hide': column.isSortable && sortColumn.column === column.property}" >
+                  <i class="bi bi-arrow-down text-secondary"></i>
+                </span>
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of showItems; track item; let i = $index) {
+            <tr class="task-list">
+              <!-- <td><input type="checkbox" 
+                [(ngModel)]="item.checked"  
+                (ngModelChange)="onChangeCheckBoxValue($event, item)" 
+                [id]="'selected-checkbox-'+ i + 1">
+              </td> -->
+              @for (column of this.config.columns; track column) {
+                @switch (column.type) {
+                  @case ('index') {
+                    <td>{{ i + 1 + ((this.currentPage - 1) * this.itemsPerPage)}}</td>
+                  }
+                  @case ('action') {
+                    <td>
+                      @if(examLinkBtnEnabled){
+                      <button 
+                      class="btn btn-secondary-light ms-1 btn-icon btn-sm"
+                      placement="top"
+                      ngbTooltip="Exam Link"
+                      data-bs-title="Exam Link"
+                      (click)="onActionClick(item,'mapping_link')"
+                    >
+                      <i class="bi bi bi-gear"></i>
+                    </button>
+                     }
+                      @if(isAddStopBtnEnabled){
+                      <button 
+                      class="btn btn-secondary-light ms-1 btn-icon btn-sm"
+                      placement="top"
+                      ngbTooltip="Add stop"
+                      data-bs-title="Exam Link"
+                      (click)="onActionClick(item,'add_stop')"
+                    >
+                      <i class="bi bi bi-plus-square"></i>
+                    </button>
+                     }
+                    
+                      @if(isUploadImagesBtnEnabled){
+                      <button 
+                      class="btn btn-secondary-light ms-1 btn-icon btn-sm"
+                      placement="top"
+                      ngbTooltip="Upload Image"
+                      data-bs-title="Upload Image"
+                      (click)="onActionClick(item,'upload_images')"
+                    >
+                      <i class="bi bi bi-plus-square"></i>
+                    </button>
+                     }
+                     @if(activeViewAction){
+                      <button
+                      class="btn btn-secondary-light ms-1 btn-icon btn-sm"
+                      placement="top"
+                      ngbTooltip="View"
+                      data-bs-title="View"
+                      (click)="onActionClick(item,'view')"
+                    >
+                      <i class="bi bi-box-arrow-up-right"></i>
+                    </button>
+                  }
+                    @if(activeEditAction){
+                      <button
+                      class="btn btn-primary-light ms-1 btn-icon btn-sm"
+                      placement="top"
+                      ngbTooltip="Edit"
+                      data-bs-title="Edit"
+                      (click)="onActionClick(item,'edit')"
+                    >
+                      <i class="ri-edit-line"></i>
+                    </button>
+                  }
+                    @if(activeDeleteAction){
+                    <button
+                      class="btn btn-danger-light btn-icon ms-1 btn-sm task-delete-btn"
+                      placement="top"
+                      ngbTooltip="Delete"
+                      data-bs-title="Delete"
+                      (click)="onActionClick(item,'remove')"
+                    >
+                      <i class="ri-delete-bin-5-line"></i>
+                    </button>
+                  }
+                    </td>
+                  }
+                  @case ('date') {
+                    <td> {{(item[column.property]  | date: 'dd/MM/yyyy') || 'NA'}} </td>
+                  }
+                  @case ('dateTime') {
+                    <td>{{(item[column.property]  | date: 'dd/MM/yyyy hh:mm a') || 'NA'}}</td>
+                  }
+                  @case ('dateReadable') {
+                    <td>{{(item[column.property]  | date: 'EEE, MMM d, y') || 'NA'}}</td>
+                  }
+                  @case ('dateTimeReadable') {
+                    <td>{{(item[column.property]  | date: 'EEE, MMM d, y hh:mm a') || 'NA'}}</td>
+                  }
+                  @case ('time') {
+                    <td>{{(item[column.property]  | date: 'hh:mm a') || 'NA'}}</td>
+                  }
+                  @case ('currency') {
+                    <td>{{(item[column.property]  | currency: 'INR') || 'NA'}}</td>
+                  }
+                  @case ('multiString') {
+                    <td>{{(item[column.property]  | date: 'hh:mm a') || 'NA'}}</td>
+                  }
+                  @case ('badge') {
+                    <td>
+                      <span 
+                        [ngClass]="{
+                          'badge bg-warning': item[column.property] === 'pending',
+                          'badge bg-danger': item[column.property] === 'cancel',
+                          'badge bg-success': item[column.property] === 'complete'
+                          
+                        }">
+                        {{ item[column.property] | titlecase }}
+                      </span>
+                    </td>
+                  }
+                  @case ('toggle') {
+                    <td>
+                      <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" role="switch"
+                            id="switch-primary" [checked]="item[column.property] === 'Active'"
+                            (change)="onToggleChange(item)">
+                        </div>
+                    </td>
+                  }
+                  @case ('multiImages') {
+                    <td>
+                      <!-- @for (item of item[column.property]; track $index) { -->
+                      <div class="avatar-list-stacked">
+                        <span class="avatar avatar-sm avatar-rounded">
+                          <img  [src]="item[column.property] ?? './assets/images/faces/2.jpg'" alt="img" />
+                        </span> 
+                       
+                          <span class="avatar avatar-sm avatar-rounded">
+                         <img  [src]="item[column.property2] ?? './assets/images/faces/2.jpg'" alt="img" /> 
+                        </span>
+                      
+                        <!-- <a
+                          class="avatar avatar-sm bg-primary avatar-rounded text-fixed-white"
+                          href="javascript:void(0);"
+                        >
+                          +2
+                        </a> -->
+                      </div>
+                    <!-- } -->
+                    </td>
+                  }
+                  @case ('image') {
+                    <td>
+                        <span class="avatar avatar-sm avatar-rounded">
+                          <img  [src]="item[column.property] ?? './assets/images/faces/2.jpg'" alt="img" />
+                        </span> 
+                    </td>
+                  }
+                  @default {
+                    <td> <span class="fw-semibold"> {{(item[column.property]) || 'NA'}} </span></td>
+                  }
+                }
+              }
+            </tr>
+          }
+          
+        </tbody>
+      </table>
+  </div>
+      <div class="data-table-bottom mt-3">
+        <ul class="pagination">
+          <li class="page-item">
+            <a class="page-link" aria-label="Previous" (click)="onPageChangeToFullStep('first')">
+              <span aria-hidden="true">&laquo;</span>
+            </a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" aria-label="Previous" (click)="onPageChangeToOneStep('prev')">
+              <span aria-hidden="true">&lsaquo;</span>
+            </a>
+          </li>
+          @for (page of pagesToShow; track page) {
+            <li class="page-item"   >
+              <a *ngIf="page !== -1; else ellipsis" (click)="onPageChange(page)" class="page-link" [ngClass]="{'active': page === currentPage}">{{ page }}</a>
+              <ng-template #ellipsis>...</ng-template>
+            </li>
+          }
+         
+          <li class="page-item">
+            <a class="page-link" aria-label="Next" (click)="onPageChangeToOneStep('next')" >
+              <span aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" aria-label="Next" (click)="onPageChangeToFullStep('last')">
+              <span aria-hidden="true">&raquo;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      @if(showLoader) {
+        <div class="loader-content">
+          <div class="loader">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-primary">Loading...</p>
+          </div>
+       </div>
+      }
+</div>

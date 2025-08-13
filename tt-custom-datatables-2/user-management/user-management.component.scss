@@ -1,0 +1,63 @@
+$headerHeight: 60px;
+
+::ng-deep .offcanvas {
+    width: 600px !important;
+}
+
+.user-management {
+    height: 100%;
+    overflow: hidden;
+    overflow-y: auto !important;
+    padding-right: 0.575em;
+    
+    @media (max-width: 767.98px) {
+        overflow: hidden;
+        overflow-y: auto;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: $headerHeight;
+
+        .title {
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+
+            @media (max-width: 767.98px) {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    .content {
+        height: calc(100% - 60px);
+
+        .team-table-wrap {
+
+            .team-search {
+                top: 2.3em;
+                right: 5em;
+            }
+
+            @media (max-width: 767.98px) {
+                margin-top: 100%;
+            }
+        }
+    }
+}
+.gbl-title {
+    text-transform: capitalize;
+}

@@ -1,0 +1,599 @@
+<div class="new-applicant-wrap">
+  <div class="header-wrap d-flex align-items-center justify-content-between">
+    <div class="title-with-back-button">
+      <button class="btn btn-sm btn-primary me-2" (click)="commonService.goBack()"><i class="bi bi-backspace mx-1"></i> Back</button>
+      <h4 class="gbl-title mt-1">{{applicantId() ? 'Edit' : 'Add'}} Applicant</h4>
+    </div>
+
+    <button type="button" class="btn gbl-icon-content-btn">
+      <i class="bi bi-cloud-arrow-up"></i> Resume Parsing
+    </button>
+  </div>
+
+  <div class="gbl-card">
+    <form [formGroup]="newApplicantFormGroup" (ngSubmit)="onSubmit()">
+      <div ngbAccordion [closeOthers]="false">
+        <div ngbAccordionItem class="mb-2" [collapsed]="false">
+          <h2 ngbAccordionHeader>
+            <button class="py-2" ngbAccordionButton>Personal Details</button>
+          </h2>
+          <div ngbAccordionCollapse>
+            <div ngbAccordionBody>
+              <fieldset formGroupName="personalDetails">
+                @if (newApplicantFormGroup.valid) {}
+
+                <div class="row mb-3">
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="personalDetails-firstName" class="form-label">First Name <span class="gbl-required-asterisk">*</span></label>
+                    <input type="text" class="form-control form-input" id="personalDetails-firstName"
+                      [class.is-invalid]="newApplicantPersonalDetailsFormGroup.get('firstName')?.invalid && newApplicantPersonalDetailsFormGroup.get('firstName')?.touched"
+                      placeholder="Enter First Name" formControlName="firstName">
+                    @if (newApplicantPersonalDetailsFormGroup.get('firstName')?.invalid &&
+                    newApplicantPersonalDetailsFormGroup.get('firstName')?.touched) {
+                    <p class="gbl-error-msg">First Name is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="personalDetails-lastName" class="form-label">Last Name <span class="gbl-required-asterisk">*</span></label>
+                    <input type="text" class="form-control form-input" id="personalDetails-lastName"
+                      [class.is-invalid]="newApplicantPersonalDetailsFormGroup.get('lastName')?.invalid && newApplicantPersonalDetailsFormGroup.get('lastName')?.touched"
+                      placeholder="Enter Last Name" formControlName="lastName">
+                    @if (newApplicantPersonalDetailsFormGroup.get('lastName')?.invalid &&
+                    newApplicantPersonalDetailsFormGroup.get('lastName')?.touched) {
+                    <p class="gbl-error-msg">Last Name is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="personalDetails-phoneNumber" class="form-label">Phone Number <span class="gbl-required-asterisk">*</span></label>
+                    <input type="text" class="form-control form-input" id="personalDetails-phoneNumber"
+                      [class.is-invalid]="newApplicantPersonalDetailsFormGroup.get('phoneNumber')?.invalid && newApplicantPersonalDetailsFormGroup.get('phoneNumber')?.touched"
+                      placeholder="Enter Phone Number" formControlName="phoneNumber">
+                    @if (newApplicantPersonalDetailsFormGroup.get('phoneNumber')?.invalid &&
+                    newApplicantPersonalDetailsFormGroup.get('phoneNumber')?.touched) {
+                    <p class="gbl-error-msg">Phone Number is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="personalDetails-emailId" class="form-label">Email ID <span class="gbl-required-asterisk">*</span></label>
+                    <input type="email" class="form-control form-input" id="personalDetails-emailId"
+                      [class.is-invalid]="newApplicantPersonalDetailsFormGroup.get('emailId')?.invalid && newApplicantPersonalDetailsFormGroup.get('emailId')?.touched"
+                      placeholder="Enter Email ID" formControlName="emailId">
+                    @if (newApplicantPersonalDetailsFormGroup.get('emailId')?.invalid &&
+                    newApplicantPersonalDetailsFormGroup.get('emailId')?.touched) {
+                    <p class="gbl-error-msg">Email ID is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="personalDetails-permanentAddress-state" class="form-label">Gender</label>
+                    <app-singleselect-dropdown id="personalDetails-permanentAddress-state" titleName="Gender"
+                      [items]="genderList"
+                      formControlName="gender"></app-singleselect-dropdown>
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="personalDetails-portfolioUrl" class="form-label">Portfolio URL</label>
+                    <input type="url" class="form-control form-input" id="personalDetails-portfolioUrl"
+                      [class.is-invalid]="newApplicantPersonalDetailsFormGroup.get('portfolioUrl')?.invalid && newApplicantPersonalDetailsFormGroup.get('portfolioUrl')?.touched"
+                      placeholder="Enter Portfolio URL" formControlName="portfolioUrl">
+                    @if (newApplicantPersonalDetailsFormGroup.get('portfolioUrl')?.invalid &&
+                    newApplicantPersonalDetailsFormGroup.get('portfolioUrl')?.touched) {
+                    <p class="gbl-error-msg">Portfolio URL is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="personalDetails-linkedinProfileUrl" class="form-label">LinkedIn Profile URL</label>
+                    <input type="url" class="form-control form-input" id="personalDetails-linkedinProfileUrl"
+                      [class.is-invalid]="newApplicantPersonalDetailsFormGroup.get('linkedinProfileUrl')?.invalid && newApplicantPersonalDetailsFormGroup.get('linkedinProfileUrl')?.touched"
+                      placeholder="Enter Linkedin URL" formControlName="linkedinProfileUrl">
+                    @if (newApplicantPersonalDetailsFormGroup.get('linkedinProfileUrl')?.invalid &&
+                    newApplicantPersonalDetailsFormGroup.get('linkedinProfileUrl')?.touched) {
+                    <p class="gbl-error-msg">Linkedin Profile URL is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="personalDetails-jobCode" class="form-label">Job Code</label>
+                    <input type="text" class="form-control form-input" id="personalDetails-jobCode"
+                      [class.is-invalid]="newApplicantPersonalDetailsFormGroup.get('jobCode')?.invalid && newApplicantPersonalDetailsFormGroup.get('jobCode')?.touched"
+                      placeholder="Enter Job Code" formControlName="jobCode">
+                    @if (newApplicantPersonalDetailsFormGroup.get('jobCode')?.invalid &&
+                    newApplicantPersonalDetailsFormGroup.get('jobCode')?.touched) {
+                    <p class="gbl-error-msg">Job Code is required</p>
+                    }
+                  </div>
+                </div>
+
+                <fieldset formGroupName="permanentAddress">
+                  <div class="row mb-1">
+                    <div class="col-12">
+                      <label for="personalDetails-permanentAddress" class="form-input-title">Permanent Address</label>
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="personalDetails-permanentAddress-addressLine" class="form-label">Address Line</label>
+                      <input type="text" class="form-control form-input"
+                        id="personalDetails-permanentAddress-addressLine" placeholder="Enter Address Line"
+                        [class.is-invalid]="newApplicantPersonalDetailsPermanentAddressFormGroup.get('addressLine')?.invalid && newApplicantPersonalDetailsPermanentAddressFormGroup.get('addressLine')?.touched"
+                        formControlName="addressLine">
+                      @if (newApplicantPersonalDetailsPermanentAddressFormGroup.get('addressLine')?.invalid &&
+                      newApplicantPersonalDetailsPermanentAddressFormGroup.get('addressLine')?.touched) {
+                      <p class="gbl-error-msg">Address Line is required</p>
+                      }
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="personalDetails-permanentAddress-state" class="form-label">Country</label>
+                      <app-singleselect-dropdown id="personalDetails-permanentAddress-state" titleName="Country"
+                        (selectedData)="selectedCountry1($event)" [items]="countryList"
+                        formControlName="country"></app-singleselect-dropdown>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="personalDetails-permanentAddress-state" class="form-label">State</label>
+                      <app-singleselect-dropdown id="personalDetails-permanentAddress-state" titleName="State"
+                        (selectedData)="selectedState($event)" [items]="stateList"
+                        formControlName="state"></app-singleselect-dropdown>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="personalDetails-permanentAddress-city" class="form-label">City</label>
+                      <input type="text" class="form-control form-input"
+                        id="personalDetails-permanentAddress-city" placeholder="Enter City"
+                        [class.is-invalid]="newApplicantPersonalDetailsPermanentAddressFormGroup.get('city')?.invalid && newApplicantPersonalDetailsPermanentAddressFormGroup.get('city')?.touched"
+                        formControlName="city">
+                      @if (newApplicantPersonalDetailsPermanentAddressFormGroup.get('city')?.invalid &&
+                      newApplicantPersonalDetailsPermanentAddressFormGroup.get('city')?.touched) {
+                      <p class="gbl-error-msg">City is required</p>
+                      }
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="personalDetails-permanentAddress-pincode" class="form-label">Pincode</label>
+                      <input type="text" class="form-control form-input" id="personalDetails-permanentAddress-pincode"
+                        [class.is-invalid]="newApplicantPersonalDetailsPermanentAddressFormGroup.get('pincode')?.invalid && newApplicantPersonalDetailsPermanentAddressFormGroup.get('pincode')?.touched"
+                        placeholder="Enter Pincode" formControlName="pincode">
+                      @if (newApplicantPersonalDetailsPermanentAddressFormGroup.get('pincode')?.invalid &&
+                      newApplicantPersonalDetailsPermanentAddressFormGroup.get('pincode')?.touched) {
+                      <p class="gbl-error-msg">Pincode is required</p>
+                      }
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset formGroupName="presentAddress">
+                  <div class="row mb-1">
+                    <div class="col-12">
+                      <label for="personalDetails-presentAddress" class="form-input-title">Present Address</label>
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="personalDetails-presentAddress-addressLine" class="form-label">Address Line</label>
+                      <input type="text" class="form-control form-input" id="personalDetails-presentAddress-addressLine"
+                        [class.is-invalid]="newApplicantPersonalDetailsPresenttAddressFormGroup .get('addressLine')?.invalid && newApplicantPersonalDetailsPresenttAddressFormGroup  .get('addressLine')?.touched"
+                        placeholder="Enter Address Line" formControlName="addressLine">
+                      @if (newApplicantPersonalDetailsPresenttAddressFormGroup.get('addressLine')?.invalid &&
+                      newApplicantPersonalDetailsPresenttAddressFormGroup.get('addressLine')?.touched) {
+                      <p class="gbl-error-msg">Address Line is required</p>
+                      }
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="personalDetails-presentAddress-state" class="form-label">Country</label>
+                      <app-singleselect-dropdown id="personalDetails-presentAddress-state" titleName="Country"
+                        (selectedData)="selectedCountry2($event)" [items]="countryList"
+                        formControlName="country"></app-singleselect-dropdown>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="personalDetails-presentAddress-state" class="form-label">State</label>
+                      <app-singleselect-dropdown id="personalDetails-presentAddress-state" titleName="State"
+                        (selectedData)="selectedState($event)" [items]="state2List"
+                        formControlName="state"></app-singleselect-dropdown>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="personalDetails-presentAddress-city" class="form-label">City</label>
+                      <input type="text" class="form-control form-input" id="personalDetails-presentAddress-city"
+                      [class.is-invalid]="newApplicantPersonalDetailsPresenttAddressFormGroup .get('city')?.invalid && newApplicantPersonalDetailsPresenttAddressFormGroup.get('city')?.touched"
+                      placeholder="Enter City" formControlName="city">
+                    @if (newApplicantPersonalDetailsPresenttAddressFormGroup.get('city')?.invalid &&
+                    newApplicantPersonalDetailsPresenttAddressFormGroup.get('city')?.touched) {
+                    <p class="gbl-error-msg">City is required</p>
+                    }
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                      <label for="personalDetails-presentAddress-pincode" class="form-label">Pincode</label>
+                      <input type="text" class="form-control form-input" id="personalDetails-presentAddress-pincode"
+                        [class.is-invalid]="newApplicantPersonalDetailsPresenttAddressFormGroup .get('pincode')?.invalid && newApplicantPersonalDetailsPresenttAddressFormGroup  .get('pincode')?.touched"
+                        placeholder="Enter Pincode" formControlName="pincode">
+                      @if (newApplicantPersonalDetailsPresenttAddressFormGroup.get('pincode')?.invalid &&
+                      newApplicantPersonalDetailsPresenttAddressFormGroup.get('pincode')?.touched) {
+                      <p class="gbl-error-msg">Pincode is required</p>
+                      }
+                    </div>
+                  </div>
+                </fieldset>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+
+        <div ngbAccordionItem class="mb-2" [collapsed]="false">
+          <h2 ngbAccordionHeader>
+            <button class="py-2" ngbAccordionButton>Highest Education</button>
+          </h2>
+          <div ngbAccordionCollapse>
+            <div ngbAccordionBody>
+              <fieldset formGroupName="highestEducation">
+                @if (newApplicantFormGroup.valid) {}
+
+                <div class="row mb-3">
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="highestEducation-degreeEarned" class="form-label">Degree Earned</label>
+                    <input type="text" class="form-control form-input" id="highestEducation-degreeEarned"
+                      [class.is-invalid]="newApplicantHighestEducationFormGroup.get('degreeEarned')?.invalid && newApplicantHighestEducationFormGroup.get('degreeEarned')?.touched"
+                      placeholder="Enter Degree Earned" formControlName="degreeEarned">
+                    @if (newApplicantHighestEducationFormGroup.get('degreeEarned')?.invalid &&
+                    newApplicantHighestEducationFormGroup.get('degreeEarned')?.touched) {
+                    <p class="gbl-error-msg">Degree Earned is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="highestEducation-graduationDate" class="form-label">Graduation Date</label>
+                    <input type="date" class="form-control form-input" id="highestEducation-graduationDate"
+                      [class.is-invalid]="newApplicantHighestEducationFormGroup.get('graduationDate')?.invalid && newApplicantHighestEducationFormGroup.get('graduationDate')?.touched"
+                      placeholder="Enter Graduation Date" formControlName="graduationDate">
+                    @if (newApplicantHighestEducationFormGroup.get('graduationDate')?.invalid &&
+                    newApplicantHighestEducationFormGroup.get('graduationDate')?.touched) {
+                    <p class="gbl-error-msg">Graduation Date is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="highestEducation-percentage" class="form-label">Percentage</label>
+                    <input type="number" class="form-control form-input" id="highestEducation-percentage"
+                      [class.is-invalid]="newApplicantHighestEducationFormGroup.get('percentage')?.invalid && newApplicantHighestEducationFormGroup.get('percentage')?.touched"
+                      placeholder="Enter Percentage" formControlName="percentage">
+                    @if (newApplicantHighestEducationFormGroup.get('percentage')?.hasError('required') &&
+                    newApplicantHighestEducationFormGroup.get('percentage')?.touched) {
+                    <p class="gbl-error-msg">Percentage is required</p>
+                    } @else if (newApplicantHighestEducationFormGroup.get('percentage')?.invalid &&
+                    newApplicantHighestEducationFormGroup.get('percentage')?.touched) {
+                    <p class="gbl-error-msg">Percentage must be between 0 and 100</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="highestEducation-educationQualification" class="form-label">Education
+                      Qualification</label>
+                    <app-singleselect-dropdown id="highestEducation-educationQualification"
+                      titleName="Education Qualification" (selectedData)="selectedState($event)"
+                      [items]="educationQualificationList"
+                      formControlName="educationQualification"></app-singleselect-dropdown>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="highestEducation-nameOfInstitution" class="form-label">Name of Institution</label>
+                    <input type="text" class="form-control form-input" id="highestEducation-nameOfInstitution"
+                      [class.is-invalid]="newApplicantHighestEducationFormGroup.get('nameOfInstitution')?.invalid && newApplicantHighestEducationFormGroup.get('nameOfInstitution')?.touched"
+                      placeholder="Enter Name of Institution" formControlName="nameOfInstitution">
+                    @if (newApplicantHighestEducationFormGroup.get('nameOfInstitution')?.invalid &&
+                    newApplicantHighestEducationFormGroup.get('nameOfInstitution')?.touched) {
+                    <p class="gbl-error-msg">Name of Institution is required</p>
+                    }
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+
+        <div ngbAccordionItem class="mb-2" [collapsed]="false">
+          <h2 ngbAccordionHeader>
+            <button class="py-2" ngbAccordionButton>Work Expericence</button>
+          </h2>
+          <div ngbAccordionCollapse>
+            <div ngbAccordionBody>
+              <fieldset formGroupName="lastWorkExperience">
+                @if (newApplicantFormGroup.valid) {}
+
+                <div class="row mb-3">
+                  <div class="col-xl-9 col-lg-8 col-md-8 col-sm-12 mb-2">
+                    <label for="lastWorkExperience-companyName" class="form-label">Company Name</label>
+                    <input type="text" class="form-control form-input" id="lastWorkExperience-companyName"
+                      [class.is-invalid]="newApplicantLastWorkExperienceFormGroup.get('companyName')?.invalid && newApplicantLastWorkExperienceFormGroup.get('companyName')?.touched"
+                      placeholder="Enter Company Name" formControlName="companyName">
+                    @if (newApplicantLastWorkExperienceFormGroup.get('companyName')?.invalid &&
+                    newApplicantLastWorkExperienceFormGroup.get('companyName')?.touched) {
+                    <p class="gbl-error-msg">Company Name is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-4 col-sm-12 mb-2">
+                    <label for="lastWorkExperience-jobTitle" class="form-label">Job Title</label>
+                    <app-singleselect-dropdown id="lastWorkExperience-jobTitle" titleName="Job Title"
+                      (selectedData)="selectedState($event)" [items]="jobTitleList"
+                      formControlName="jobTitle"></app-singleselect-dropdown>
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="lastWorkExperience-jobResponsibility" class="form-label">Job Responsibility</label>
+                    <input type="text" class="form-control form-input" id="lastWorkExperience-jobResponsibility"
+                      [class.is-invalid]="newApplicantLastWorkExperienceFormGroup.get('jobResponsibility')?.invalid && newApplicantLastWorkExperienceFormGroup.get('jobResponsibility')?.touched"
+                      placeholder="Enter Job Responsibility" formControlName="jobResponsibility">
+                    @if (newApplicantLastWorkExperienceFormGroup.get('jobResponsibility')?.invalid &&
+                    newApplicantLastWorkExperienceFormGroup.get('jobResponsibility')?.touched) {
+                    <p class="gbl-error-msg">Job Responsibility is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="lastWorkExperience-dateOfEmployment" class="form-label">Date of Employment</label>
+                    <input type="date" class="form-control form-input" id="lastWorkExperience-dateOfEmployment"
+                      [class.is-invalid]="newApplicantLastWorkExperienceFormGroup.get('dateOfEmployment')?.invalid && newApplicantLastWorkExperienceFormGroup.get('dateOfEmployment')?.touched"
+                      placeholder="Enter Date of Employment" formControlName="dateOfEmployment">
+                    @if (newApplicantLastWorkExperienceFormGroup.get('dateOfEmployment')?.invalid &&
+                    newApplicantLastWorkExperienceFormGroup.get('dateOfEmployment')?.touched) {
+                    <p class="gbl-error-msg">Date of Employment is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="lastWorkExperience-lastWorkingDate" class="form-label">Last Working Date</label>
+                    <input type="date" class="form-control form-input" id="lastWorkExperience-lastWorkingDate"
+                      [class.is-invalid]="newApplicantLastWorkExperienceFormGroup.get('lastWorkingDate')?.invalid && newApplicantLastWorkExperienceFormGroup.get('lastWorkingDate')?.touched"
+                      placeholder="Enter Last Working Date" formControlName="lastWorkingDate">
+                    @if (newApplicantLastWorkExperienceFormGroup.get('lastWorkingDate')?.invalid &&
+                    newApplicantLastWorkExperienceFormGroup.get('lastWorkingDate')?.touched) {
+                    <p class="gbl-error-msg">Last Working Date is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="lastWorkExperience-cctc" class="form-label">CCTC</label>
+                    <input type="text" class="form-control form-input" id="lastWorkExperience-cctc"
+                      [class.is-invalid]="newApplicantLastWorkExperienceFormGroup.get('cctc')?.invalid && newApplicantLastWorkExperienceFormGroup.get('cctc')?.touched"
+                      placeholder="Enter CCTC" formControlName="cctc">
+                    @if (newApplicantLastWorkExperienceFormGroup.get('cctc')?.invalid &&
+                    newApplicantLastWorkExperienceFormGroup.get('cctc')?.touched) {
+                    <p class="gbl-error-msg">CCTC is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="lastWorkExperience-ectc" class="form-label">ECTC</label>
+                    <input type="text" class="form-control form-input" id="lastWorkExperience-ectc"
+                      [class.is-invalid]="newApplicantLastWorkExperienceFormGroup.get('ectc')?.invalid && newApplicantLastWorkExperienceFormGroup.get('ectc')?.touched"
+                      placeholder="Enter ECTC" formControlName="ectc">
+                    @if (newApplicantLastWorkExperienceFormGroup.get('ectc')?.invalid &&
+                    newApplicantLastWorkExperienceFormGroup.get('ectc')?.touched) {
+                    <p class="gbl-error-msg">ECTC is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="lastWorkExperience-currentEmployer" class="form-label">Current Employer</label>
+                    <input type="text" class="form-control form-input" id="lastWorkExperience-currentEmployer"
+                      [class.is-invalid]="newApplicantLastWorkExperienceFormGroup.get('currentEmployer')?.invalid && newApplicantLastWorkExperienceFormGroup.get('currentEmployer')?.touched"
+                      placeholder="Enter Employer Name" formControlName="currentEmployer">
+                    @if (newApplicantLastWorkExperienceFormGroup.get('currentEmployer')?.invalid &&
+                    newApplicantLastWorkExperienceFormGroup.get('currentEmployer')?.touched) {
+                    <p class="gbl-error-msg">Current Employer is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                    <label for="lastWorkExperience-currentDesignation" class="form-label">Current Designation</label>
+                    <input type="text" class="form-control form-input" id="lastWorkExperience-currentDesignation"
+                      [class.is-invalid]="newApplicantLastWorkExperienceFormGroup.get('currentDesignation')?.invalid && newApplicantLastWorkExperienceFormGroup.get('currentDesignation')?.touched"
+                      placeholder="Enter Designation" formControlName="currentDesignation">
+                    @if (newApplicantLastWorkExperienceFormGroup.get('currentDesignation')?.invalid &&
+                    newApplicantLastWorkExperienceFormGroup.get('currentDesignation')?.touched) {
+                    <p class="gbl-error-msg">Current Designation is required</p>
+                    }
+                  </div>
+
+                  <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                    <label for="lastWorkExperience-experience_years" class="form-label">Year Of Experience</label>
+                    <input type="text" class="form-control form-input" id="lastWorkExperience-experience_years"
+                      [class.is-invalid]="newApplicantLastWorkExperienceFormGroup.get('experience_years')?.invalid && newApplicantLastWorkExperienceFormGroup.get('experience_years')?.touched"
+                      placeholder="Enter Employer Name" formControlName="experience_years">
+                    @if (newApplicantLastWorkExperienceFormGroup.get('experience_years')?.invalid &&
+                    newApplicantLastWorkExperienceFormGroup.get('experience_years')?.touched) {
+                    <p class="gbl-error-msg">Year of Experience is required</p>
+                    }
+                  </div>
+
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+
+        <div ngbAccordionItem class="mb-2" [collapsed]="false">
+          <h2 ngbAccordionHeader>
+            <button class="py-2" ngbAccordionButton>Others</button>
+          </h2>
+          <div ngbAccordionCollapse>
+            <div ngbAccordionBody>
+              <fieldset formGroupName="others">
+                @if (newApplicantFormGroup.valid) {}
+
+                <fieldset formGroupName="skills">
+                  <div class="row mb-1">
+                    <div class="col-12">
+                      <label for="others-skills" class="form-input-title">Skills</label>
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <div class="col-6 mb-2">
+                      <label for="others-skills-technicalSkills" class="form-label">Technical Skills</label>
+                      <textarea type="text" class="form-control form-input" id="others-skills-technicalSkills"
+                      title="Technical Skills"
+                      formControlName="technicalSkills"
+                      [class.is-invalid]="newApplicantOthersReferencesFormGroup.get('technicalSkills')?.invalid && newApplicantOthersReferencesFormGroup.get('technicalSkills')?.touched"
+                      placeholder="Enter Technical Skills" formControlName="technicalSkills"></textarea>
+                      @if (newApplicantOthersReferencesFormGroup.get('technicalSkills')?.invalid &&
+                      newApplicantOthersReferencesFormGroup.get('technicalSkills')?.touched) {
+                      <p class="gbl-error-msg">Technical Skills is required</p>
+                      }
+
+                      <!-- <app-clientside-multiselect-dropdown id="others-skills-technicalSkills" title="Technical Skills"
+                        (selectedData)="selectedState($event)" [items]="technicalSkillList"
+                        formControlName="technicalSkills"></app-clientside-multiselect-dropdown> -->
+                    </div>
+
+                    <div class="col-6 mb-2">
+                      <label for="others-skills-softSkills" class="form-label">Soft Skills</label>
+                      <textarea type="text" class="form-control form-input" id="others-skills-softSkills"
+                      formControlName="softSkills"
+                      title="Soft Skills"
+                      [class.is-invalid]="newApplicantOthersReferencesFormGroup.get('softSkills')?.invalid && newApplicantOthersReferencesFormGroup.get('softSkills')?.touched"
+                      placeholder="Enter Technical Skills" formControlName="softSkills"></textarea>
+                      @if (newApplicantOthersReferencesFormGroup.get('softSkills')?.invalid &&
+                      newApplicantOthersReferencesFormGroup.get('softSkills')?.touched) {
+                      <p class="gbl-error-msg">Soft Skills is required</p>
+                      }
+                      <!-- <app-clientside-multiselect-dropdown id="others-skills-softSkills" title="Soft Skills"
+                        (selectedData)="selectedState($event)" [items]="softSkillList"
+                        formControlName="softSkills"></app-clientside-multiselect-dropdown> -->
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset formGroupName="references">
+                  <div class="row mb-1">
+                    <div class="col-12">
+                      <label for="others-references" class="form-input-title">References</label>
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="others-references-name" class="form-label">Name</label>
+                      <input type="text" class="form-control form-input" id="others-references-name"
+                    [class.is-invalid]="newApplicantOthersReferencesFormGroup.get('name')?.invalid && newApplicantOthersReferencesFormGroup.get('name')?.touched"
+                        placeholder="Enter Name" formControlName="name">
+                        @if (newApplicantOthersReferencesFormGroup.get('name')?.invalid &&
+                        newApplicantOthersReferencesFormGroup.get('name')?.touched) {
+                        <p class="gbl-error-msg">Name is required</p>
+                        }
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="others-references-title" class="form-label">Title</label>
+                      <input type="text" class="form-control form-input" id="others-references-title"
+                    [class.is-invalid]="newApplicantOthersReferencesFormGroup.get('title')?.invalid && newApplicantOthersReferencesFormGroup.get('title')?.touched"
+                        placeholder="Enter Title" formControlName="title">
+                        @if (newApplicantOthersReferencesFormGroup.get('title')?.invalid &&
+                        newApplicantOthersReferencesFormGroup.get('title')?.touched) {
+                        <p class="gbl-error-msg">Title is required</p>
+                        }
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="others-references-phoneNumber" class="form-label">Phone Number</label>
+                      <input type="number" class="form-control form-input" id="others-references-phoneNumber"
+                    [class.is-invalid]="newApplicantOthersReferencesFormGroup.get('phoneNumber')?.invalid && newApplicantOthersReferencesFormGroup.get('phoneNumber')?.touched"
+                        placeholder="Enter Phone Number" formControlName="phoneNumber">
+                        @if (newApplicantOthersReferencesFormGroup.get('phoneNumber')?.invalid &&
+                        newApplicantOthersReferencesFormGroup.get('phoneNumber')?.touched) {
+                        <p class="gbl-error-msg">Phone Number is required</p>
+                        }
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="others-references-emailId" class="form-label">Email ID</label>
+                      <input type="text" class="form-control form-input" id="others-references-emailId"
+                    [class.is-invalid]="newApplicantOthersReferencesFormGroup.get('emailId')?.invalid && newApplicantOthersReferencesFormGroup.get('emailId')?.touched"
+                        placeholder="Enter Email ID" formControlName="emailId">
+                        @if (newApplicantOthersReferencesFormGroup.get('emailId')?.invalid &&
+                        newApplicantOthersReferencesFormGroup.get('emailId')?.touched) {
+                        <p class="gbl-error-msg">Email ID is required</p>
+                        }
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset formGroupName="availability">
+                  <div class="row mb-1">
+                    <div class="col-12">
+                      <label for="others-availability" class="form-input-title">Avaliability</label>
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="others-availability-avaliabilityToStartWork" class="form-label">Avaliability to Start
+                        Work</label>
+                      <input type="text" class="form-control form-input" id="others-avaliabilityToStartWork"
+                    [class.is-invalid]="newApplicantOthersAvailabilityFormGroup.get('avaliabilityToStartWork')?.invalid && newApplicantOthersAvailabilityFormGroup.get('avaliabilityToStartWork')?.touched"
+                        placeholder="Enter Avaliability to start Work" formControlName="avaliabilityToStartWork">
+                        @if (newApplicantOthersAvailabilityFormGroup.get('avaliabilityToStartWork')?.invalid &&
+                        newApplicantOthersAvailabilityFormGroup.get('avaliabilityToStartWork')?.touched) {
+                        <p class="gbl-error-msg">Avaliability to Start Work is required</p>
+                        }
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="others-availability-preferredWorkSchedule" class="form-label">Preferred Work
+                        Schedule</label>
+                      <app-singleselect-dropdown id="others-availability-preferredWorkSchedule"
+                        titleName="Preferred Work Schedule" (selectedData)="selectedState($event)"
+                        [items]="preferredWorkScheduleList"
+                        formControlName="preferredWorkSchedule"></app-singleselect-dropdown>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="others-availability-noticePeriod" class="form-label">Notice Period</label>
+                      <app-singleselect-dropdown id="others-availability-noticePeriod" titleName="Notice Period"
+                        (selectedData)="selectedState($event)" [items]="noticePeriodList"
+                        formControlName="noticePeriod"></app-singleselect-dropdown>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="others-availability-noticePeriod" class="form-label">Source</label>
+                      <app-singleselect-dropdown id="others-availability-noticePeriod" titleName="Source"
+                        (selectedData)="selectedState($event)" [items]="source"
+                        formControlName="source"></app-singleselect-dropdown>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
+                      <label for="others-availability-resume" class="form-label">Resume</label>
+                      <div class="form-input-file-upload">
+                        <input type="file"  accept=".doc,.docx,.pdf"  class="form-control form-input-file" formControlName="resume"
+                    [class.is-invalid]="newApplicantOthersAvailabilityFormGroup.get('resume')?.invalid && newApplicantOthersAvailabilityFormGroup.get('resume')?.touched"
+                          (change)="onFileSelected($event)">
+                        <i class="bi bi-trash3 delete-icon" (click)="$event.stopPropagation(); removeFile()"
+                          [style.display]="newApplicantOthersAvailabilityFormGroup.get('resume')?.value?.trim() ? 'block' : 'none'"></i>
+                      </div>
+                      @if (newApplicantOthersAvailabilityFormGroup.get('resume')?.invalid &&
+                      newApplicantOthersAvailabilityFormGroup.get('resume')?.touched) {
+                      <p class="gbl-error-msg">Resume is required</p>
+                      }
+                    </div>
+                  </div>
+                </fieldset>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-end mt-2">
+        <button type="submit" class="btn gbl-icon-content-btn px-5">Save</button>
+      </div>
+    </form>
+  </div>
+</div>

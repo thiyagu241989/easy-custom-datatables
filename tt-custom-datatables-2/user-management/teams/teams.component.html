@@ -1,0 +1,46 @@
+<div class="team row p-0 h-100">
+    <div class="col col-md-6 h-100 mb-2">
+        <div class="team-users assigned-users  ">
+            <div class="team-users-header">
+                <h5 class="team-users-header-title">Assigned User</h5>
+                <div class="gbl-search">
+                    <input type="text" placeholder="Search" class="search-input" (input)="searchAssignedUsers($event)">
+                    <i class="bi bi-search search-icon"></i>
+                </div>
+            </div>
+
+            <div class="team-users-content">
+                <div class="user-list h-100"  #assignedUser="cdkDropList" cdkDropList [cdkDropListData]="users"  [cdkDropListConnectedTo]="[availableUser]" (cdkDropListDropped)="drop($event, false)">
+                    @for (user of users; track user.id) {
+                        <div class="list-item" cdkDrag>
+                            <i class="bi bi-grip-vertical me-2"></i>
+                            <p class="user-name">{{user?.staffname}}</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col col-md-6 h-100 mb-2">
+        <div class="team-users available-users  ">
+            <div class="team-users-header">
+                <h5 class="team-users-header-title">Available User</h5>
+                <div class="gbl-search">
+                    <input type="text" placeholder="Search" class="search-input" (input)="search($event)">
+                    <i class="bi bi-search search-icon"></i>
+                </div>
+            </div>
+
+            <div class="team-users-content">
+                <div class="user-list h-100" #availableUser="cdkDropList"  cdkDropList [cdkDropListData]="availableUserList" [cdkDropListConnectedTo]="[assignedUser]" (cdkDropListDropped)="drop($event, true)">
+                    @for (user of availableUserList; track user.id) {
+                        <div class="list-item" cdkDrag>
+                            <i class="bi bi-grip-vertical me-2"></i>
+                            <p class="user-name">{{user?.staffname}}</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

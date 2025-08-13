@@ -1,0 +1,25 @@
+
+::ng-deep {
+  & .accordion-button {
+    background-color: var(--accordion-header) !important;
+    border: 2px solid var(--bs-accordion-btn-bg);
+    border-radius: 4px;
+
+    &:focus {
+        box-shadow: unset !important;
+    }
+  }
+
+  & .accordion-item {
+    border-radius: 4px !important;
+
+    &:first-child {
+      border-top: unset !important;
+    }
+
+    & .accordion-header {
+      border-top: 1px solid var(--bs-border-color) !important;
+
+    }
+  }
+}

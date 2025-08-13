@@ -1,0 +1,28 @@
+.applicant-list-wrap {
+  & .header {
+    row-gap: 10px;
+   
+    & .col-wrap {
+      position: relative;
+      & .col-list {
+       position: absolute;
+       margin-top: 5px;
+       min-width: 500px;
+       width: auto;
+       }
+      }
+   
+    & .controls {
+      row-gap: 10px;
+
+      @media (max-width: 767.98px) {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+}

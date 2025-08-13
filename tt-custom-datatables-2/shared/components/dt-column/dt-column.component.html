@@ -1,0 +1,29 @@
+<div class="select-wrap">
+  <div class="input-group" [style.width]="width">
+    <div class="dropdown-body">
+      <div class="search-wrap">
+        <input type="text" class="outline-none" placeholder="Search..." [(ngModel)]="searchTerm"
+          (input)="filterItems()" />
+          <button (click)="onSaveColumn()" class="btn btn-primary">Update</button>
+      </div>
+      <div class="list-wrap">
+        <ul class="dropdown-menus">
+          <li class="options" [class.active]="selectAll" (change)="toggleSelectAll()">
+            <label>
+              <input class="form-check-input mt-0 me-2" type="checkbox" [(ngModel)]="selectAll" />
+              <span class="txt">Select All</span>
+            </label>
+          </li>
+          @for (item of filteredItems; track $index) {
+          <li class="options" [class.active]="item.selected" (change)="onSelectionChange()">
+            <label>
+              <input class="form-check-input mt-0 me-2" type="checkbox" [(ngModel)]="item.selected" />
+              <span class="txt">{{ item.title }}</span>
+            </label>
+          </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

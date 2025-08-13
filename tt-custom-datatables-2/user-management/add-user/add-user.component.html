@@ -1,0 +1,345 @@
+<div class="user-add-screen">
+    <form autocomplete="off" [formGroup]="form">
+        <div class="body-content">
+            <div ngbAccordion [closeOthers]="true">
+                <div ngbAccordionItem class="mb-2" [collapsed]="false">
+                    <h2 ngbAccordionHeader>
+                        <button class="py-2" ngbAccordionButton>
+                            Personal Information
+                        </button>
+                    </h2>
+                    <div ngbAccordionCollapse>
+                        <div ngbAccordionBody>
+                            <ng-template>
+                                <div class="row">
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputFirstName">First Name <span class="gbl-required-asterisk">*</span> </label>
+                                        <input type="text" class="form-control form-input" id="inputFirstName"
+                                            placeholder="Enter first name" formControlName="first_name" [ngClass]="{
+                                                'is-invalid':
+                                                userFormControl['first_name'].invalid &&
+                                                userFormControl['first_name'].touched
+                                            }" />
+                                        <div class="invalid-feedback">
+                                            Valid first name is required
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputLastName">Last Name  <span class="gbl-required-asterisk">*</span></label>
+                                        <input type="text" class="form-control form-input" id="inputLastName"
+                                            placeholder="Enter last name" formControlName="last_name" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['last_name'].invalid &&
+                          userFormControl['last_name'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid last name is required
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputContactNo">Contact No  <span class="gbl-required-asterisk">*</span></label>
+                                        <input type="text" class="form-control form-input" id="inputContactNo"
+                                            placeholder="Enter contact number" formControlName="contact_no" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['contact_no'].invalid &&
+                          userFormControl['contact_no'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid contact no is required
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="email">Email  <span class="gbl-required-asterisk">*</span></label>
+                                        <input type="text" class="form-control form-input" id="email"
+                                            placeholder="Enter email" formControlName="email" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['email'].invalid &&
+                          userFormControl['email'].touched
+                      }" />
+                                        <div class="invalid-feedback">Valid email is required</div>
+                                    </div>
+                                    
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputDOB">Date of Birth  </label>
+                                        <input type="date" class="form-control form-input text-muted" id="inputDOB"
+                                            formControlName="dob" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['dob'].invalid &&
+                          userFormControl['dob'].touched
+                      }" />
+                                        <div class="invalid-feedback">Valid dob is required</div>
+                                    </div>
+
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputBloodGroup">Blood Group  </label>
+                                        <app-singleselect-dropdown [disabled]="isDisabled" titleName="Blood group"
+                                            (selectedData)="selectedBloodroup($event)" [items]="bloodGroupList"
+                                            formControlName="blood_group">
+                                        </app-singleselect-dropdown>
+                                        <div class="invalid-feedback">
+                                            Valid blood group is required
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputGender">Gender  </label>
+                                        <app-singleselect-dropdown [disabled]="isDisabled" titleName="Gender"
+                                            (selectedData)="selectedGender($event)" [items]="genderList"
+                                            formControlName="gender">
+                                        </app-singleselect-dropdown>
+                                        <div class="invalid-feedback">Valid gender is required</div>
+                                    </div>
+                                    
+                                </div>
+
+                                <label class="my-2">Permanent Address</label>
+                                <div class="row">
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="street">Street  </label>
+                                        <input type="text" class="form-control form-input" id="street"
+                                            placeholder="Street Address" formControlName="permanent_street_address"
+                                            [ngClass]="{
+                        'is-invalid':
+                          userFormControl['permanent_street_address'].invalid &&
+                          userFormControl['permanent_street_address'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid street Address is required
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputCity">City  </label>
+                                        <input type="text" class="form-control form-input" id="inputCity"
+                                            placeholder="City" formControlName="permanent_city" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['permanent_city'].invalid &&
+                          userFormControl['permanent_city'].touched
+                      }" />
+                                        <div class="invalid-feedback">Valid city is required</div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputState">State  </label>
+                                        <input type="text" class="form-control form-input" id="inputState"
+                                            placeholder="State" formControlName="permanent_state" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['permanent_state'].invalid &&
+                          userFormControl['permanent_state'].touched
+                      }" />
+                                        <div class="invalid-feedback">Valid state is required</div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputPincode">Pincode  </label>
+                                        <input type="text" class="form-control form-input" id="inputPincode"
+                                            placeholder="Pincode" formControlName="permanent_pincode" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['permanent_pincode'].invalid &&
+                          userFormControl['permanent_pincode'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid pincode is required
+                                        </div>
+                                    </div>
+                                </div>
+                                <label class="my-2">Communication Address</label>
+                                <div class="row">
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="street">Street </label>
+                                        <input type="text" class="form-control form-input" id="street"
+                                            placeholder="Street Address" formControlName="comm_street_address"
+                                            [ngClass]="{
+                        'is-invalid':
+                          userFormControl['comm_street_address'].invalid &&
+                          userFormControl['comm_street_address'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid street address is required
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputCommCity">City</label>
+                                        <input type="text" class="form-control form-input" id="inputCommCity"
+                                            placeholder="City" formControlName="comm_city" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['comm_city'].invalid &&
+                          userFormControl['comm_city'].touched
+                      }" />
+                                        <div class="invalid-feedback">Valid city is required</div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputCommState">State</label>
+                                        <input type="text" class="form-control form-input" id="inputCommState"
+                                            placeholder="State" formControlName="comm_state" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['comm_state'].invalid &&
+                          userFormControl['comm_state'].touched
+                      }" />
+                                        <div class="invalid-feedback">Valid state is required</div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="inputCommPincode">Pincode</label>
+                                        <input type="text" class="form-control form-input" id="inputCommPincode"
+                                            placeholder="Pincode" formControlName="comm_pincode" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['comm_pincode'].invalid &&
+                          userFormControl['comm_pincode'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid pincode is required
+                                        </div>
+                                    </div>
+                                </div>
+                                <label class="my-2">Emergency Contact</label>
+                                <div class="row">
+                                    <div class="form-group col-md-4">
+                                        <label class="text-muted form-label" for="Name">Name  </label>
+                                        <input type="text" class="form-control form-input" id="name" placeholder="Name"
+                                            formControlName="emerg_contactname" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['emerg_contactname'].invalid &&
+                          userFormControl['emerg_contactname'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid contact is required
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label class="text-muted form-label" for="inputRelation">Relation  </label>
+                                        <input type="text" class="form-control form-input" id="inputRelation"
+                                            placeholder="Relation" formControlName="emerg_relation" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['emerg_relation'].invalid &&
+                          userFormControl['emerg_relation'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid relation is required
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label class="text-muted form-label" for="inputEmergencyContactNo">Contact
+                                            No   </label>
+                                        <input type="text" class="form-control form-input" id="inputEmergencyContactNo"
+                                            placeholder="Contact number" formControlName="emerg_contactno" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['emerg_contactno'].invalid &&
+                          userFormControl['emerg_contactno'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid contact number is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+
+                <div ngbAccordionItem class="mb-3">
+                    <h2 ngbAccordionHeader>
+                        <button class="py-2" ngbAccordionButton>Employee Details</button>
+                    </h2>
+                    <div ngbAccordionCollapse>
+                        <div ngbAccordionBody>
+                            <ng-template>
+                                <div class="row">
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="employeeid">Employee ID  </label>
+                                        <input type="text" class="form-control form-input" id="employeeid"
+                                            placeholder="Enter employee id" formControlName="empid" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['empid'].invalid &&
+                          userFormControl['empid'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid employee id is required
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="designation">Designation  </label>
+                                        <input type="text" class="form-control form-input" id="designation"
+                                            placeholder="Enter designation" formControlName="designationid" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['designationid'].invalid &&
+                          userFormControl['designationid'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid designation is required
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="department">Department  </label>
+                                        <input type="text" class="form-control form-input" id="department"
+                                            placeholder="Enter department" formControlName="department_id" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['department_id'].invalid &&
+                          userFormControl['department_id'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid department is required
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="teams">Role  </label>
+                                        <app-singleselect-dropdown [disabled]="isDisabled" titleName="Role" [titleName]="'Role'"
+                                            (selectedData)="selectedRole($event)" [items]="roleList"
+                                            formControlName="roleId">
+                                        </app-singleselect-dropdown>
+                                        <div class="invalid-feedback">Valid team is required</div>
+                                    </div>
+
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="hiring Manager">Hiring Manager  </label>
+                                        <input type="text" class="form-control form-input" id="hiring Manager"
+                                            placeholder="Enter hiring manager" formControlName="hiring_manager"
+                                            [ngClass]="{
+                        'is-invalid':
+                          userFormControl['hiring_manager'].invalid &&
+                          userFormControl['hiring_manager'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid hiring manager is required
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="joiningDate">Joining Date  </label>
+                                        <input type="date" class="form-control form-input" id="joiningDate"
+                                            placeholder="Enter joining date" formControlName="doj" [ngClass]="{
+                        'is-invalid':
+                          userFormControl['doj'].invalid &&
+                          userFormControl['doj'].touched
+                      }" />
+                                        <div class="invalid-feedback">
+                                            Valid joining date is required
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="teams">Team  </label>
+                                        <app-singleselect-dropdown [disabled]="isDisabled" titleName="Team" [titleName]="'Team'"
+                                            (selectedData)="selectedTeams($event)" [items]="teamsList"
+                                            formControlName="team_id">
+                                        </app-singleselect-dropdown>
+                                        <div class="invalid-feedback">Valid team is required</div>
+                                    </div>
+
+                                    <div class="form-group col-md-6 mb-2">
+                                        <label class="text-muted form-label" for="employmentStatus">Employment
+                                            Status</label>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" id="employmentStatus"
+                                                formControlName="status" type="checkbox" role="switch"
+                                                id="flexSwitchCheckChecked" checked />
+                                        </div>
+                                        <div class="invalid-feedback">
+                                            Valid employment status is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

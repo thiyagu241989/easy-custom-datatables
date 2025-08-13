@@ -1,0 +1,37 @@
+.confirmation-modal {
+  & .modal-body {
+    & .delete-btn-wrap {
+      width: 100%;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    & .circle-icon {
+      display: flex;
+      justify-content: center;
+      font-size: 4.375rem;
+      text-align: center;
+      color: var(--bs-red);
+      margin-bottom: 10px;
+    }
+
+    & .title {
+      font-size: 1.875rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    & .message {
+      text-align: center;
+      color: var(--bs-gray);
+    }
+
+    & .content {
+      text-align: center;
+      color: var(--bs-green);
+    }
+  }
+}

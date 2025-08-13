@@ -1,0 +1,44 @@
+<div class="navbar custom-navbar">
+  <div class="nav-item" [class.disabled]="!appMgmtApplicantId()"
+    (click)="appMgmtApplicantId() &&  activeTab.set('applicantsList')">
+    <a class="nav-link" [class.disabled]="!appMgmtApplicantId()" [class.active]="activeTab() === 'applicantsList'">
+      <i class="icon bi bi-person" [class.active]="activeTab() === 'applicantsList'"></i>
+      Applicants List</a>
+  </div>
+  <!-- <div class="nav-item d-none"  [class.disabled]="!appMgmtApplicantId()" 
+    (click)="appMgmtApplicantId()  && activeTab.set('interviewScheduling')">
+    <a class="nav-link"  [class.active]="activeTab() === 'interviewScheduling'">
+      <i class="icon bi bi-calendar2-range" [class.active]="activeTab() === 'interviewScheduling'"></i>
+      Interview Scheduling</a>
+  </div>
+
+  <div class="nav-item  d-none" [class.disabled]="!appMgmtApplicantId()"
+    (click)="appMgmtApplicantId() &&  activeTab.set('backgroundCheckAndVerification')">
+    <a class="nav-link" [class.disabled]="!appMgmtApplicantId()"
+      [class.active]="activeTab() === 'backgroundCheckAndVerification'">
+      <i class="icon bi bi-buildings" [class.active]="activeTab() === 'backgroundCheckAndVerification'"></i>
+      Background Check and
+      Verification</a>
+  </div> -->
+
+  <div class="nav-item" [class.disabled]="!appMgmtApplicantId()"
+    (click)="appMgmtApplicantId() && activeTab.set('documents')">
+    <a class="nav-link" [class.disabled]="!appMgmtApplicantId()" [class.active]="activeTab() === 'documents'">
+      <i class="icon bi bi-list-task" [class.active]="activeTab() === 'documents'"></i>
+      Documents</a>
+  </div>
+</div>
+
+<div class="mt-3">
+  @switch (activeTab()) {
+  @case ("applicantsList") {
+  <app-applicant-list></app-applicant-list>
+  } @case ("interviewScheduling") {
+  <app-interview-scheduling></app-interview-scheduling>
+  } @case ("backgroundCheckAndVerification") {
+  <app-background-check-and-verification></app-background-check-and-verification>
+  } @case ("documents") {
+  <app-documents></app-documents>
+  } @default { }
+  }
+</div>

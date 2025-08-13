@@ -1,0 +1,265 @@
+<div class="table-responsive">
+    <!-- <ng-template  *ngIf="exportAsExcel"> -->
+        <div class="table-filter-content">
+            <div *ngIf="tableConfig?.activeStatusRecords">
+                <div class="form-check form-switch mt-1">
+                    <input class="form-check-input" id="employmentStatus" type="checkbox"
+                        role="switch" id="flexSwitchCheckChecked" [checked]="activeToggleStatus"
+                        (change)="onToggleChange($event)"/> 
+                        <label class="text-muted form-label"> Active</label>
+                </div>
+            </div>
+            <div>
+                <button *ngIf="tableConfig?.exportAsExcel" type="button" label="EXCEL" (click)="exportToExcel()"
+            class="btn gbl-icon-content-btn mb-2">Export</button>
+            </div>
+    </div>
+    <!-- </ng-template> -->
+    <div class="content-wrap">
+
+        <table class="table">
+            <thead class="thead">
+                <tr>
+                    @if (tableConfig['checkbox']?.type === 'multiple') {
+                    <th>
+                        <input type="checkbox" class="form-check-input cursor-pointer" [checked]="isAllCheckboxChecked"
+                            (change)="onChangeCheckAll($event)">
+                    </th>
+                    } @else if (tableConfig['checkbox']?.type === 'single') {
+                    <th></th>
+                    }
+                    <th>
+                        <div class="header-fields">
+                            S.No
+                        </div>
+                    </th>
+                    @for (column of tableConfig['columns']; track column) {
+                    @if(column.type === 'button') {
+                    <th class="text-center">
+                        <div class="header-fields">
+                            {{column?.title || ''}}
+                        </div>
+                    </th>
+                    } @else if(column.type === constDTHighlight.highlightRow.key || column.type ===
+                    constDTHighlight.highlightColumn.key) {
+                    } @else {
+                    <th>
+                        <div class="header-fields" [class.orderable]="column.orderable"
+                            (click)="sortField(column.data, column.orderable)">
+                            @if (column.orderable) {
+                            <span class="sort-icon-wrap">
+                                <img class="icon" [class.active]="sortColumn === column.data && isAsc"
+                                    src="/assets/svg/sort.svg">
+                            </span>
+                            }
+                            {{column?.title || ''}}
+                        </div>
+                    </th>
+                    }
+                    }
+                </tr>
+            </thead>
+
+            <tbody class="tbody">
+                @if (dataTableData.length) {
+                @for (data of dataTableData; track data; let i = $index) {
+                <tr [class.highlight]="(data | highlightDtTableRow: tableConfig['columns'])"
+                    [style.--dynamic-bg-color]="data | highlightDtTableRow: tableConfig['columns']: 'high'">
+                    @if (tableConfig['checkbox']?.type === 'single' || tableConfig['checkbox']?.type === 'multiple') {
+                    <td>
+                        <input type="checkbox" [id]="'selected-checkbox-' + skip + i + 1"
+                            class="form-check-input cursor-pointer" [(ngModel)]="data.checked"
+                            (ngModelChange)="onChangeCheckBoxValue($event, data)">
+                    </td>
+                    }
+                    <td>{{(skip + i + 1)}}</td>
+                    @for (column of tableConfig['columns'] || []; track column) {
+                    @if(column.type === 'email') {
+                    <td>
+                        <span class="txt text-ellipsis" [title]="data[column.data]">{{data[column.data] || '-'}}</span>
+                    </td>
+                    } @else if(column.type === 'string') {
+                    <td>
+                        <span class="txt text-ellipsis"
+                            [title]="data[column.data]">{{(data[column.data] || '-') | titleCasePipe | defaultIfNull:'-'}}</span>
+                    </td>
+                    } @else if(column.type === 'number') {
+                    <td>
+                        <span class="txt text-ellipsis" [title]="data[column.data]">{{data[column.data] |
+              defaultIfNull:'-'}}</span>
+                    </td>
+                    } @else if(column.type === 'date') {
+                    <td>
+                        <span class="txt">{{data[column.data] | date:'EEE MMM d, y'}}</span>
+                    </td>
+                    } @else if(column.type === 'url') {
+                    <td class="tlink-container">
+                        <span [title]="data[column.data] || '-'" class="tlink txt">
+                            {{data[column.data] || '-'}}
+                        </span>
+                        <i (click)="copy(data[column.data])" class="bi bi-copy"></i>
+                    </td>
+                    } @else if(column.type === 'boolean') {
+                    <td>
+                        <div class="toggle-wrapper">
+                            <label class="switch">
+                                <input #toggle type="checkbox" [checked]="data[column.data] == 1 ? true : false"
+                                    (change)="updateStatus(toggle,data)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </td>
+                    } @else if(column.type === 'flagWithTooltip') {
+                    <td>
+                        <div class="flag-status-wrap">
+                            <span class="status txt" [style.color]="data[column.data] | badgeColorPipe">
+                                {{ data[column.data] || '-' }}
+                            </span>
+                        </div>
+                    </td>
+                    } @else if (column.type === 'button') {<td>
+                        @if (column?.data?.length) {
+                        <div class="d-flex justify-content-center">
+                            @for (buttonType of column.data; track buttonType) {
+                            @if (buttonType === constActionButton.edit.type) {
+                            <button type="button" class="btn btn-sm action-btn edit"
+                                [title]="constActionButton.edit.tooltip"
+                                (click)="_selectedRow(constActionButton.edit.type, data)">
+                                <i [class]="constActionButton.edit.icon + ' ' + constActionButton.edit.type"></i>
+                            </button>
+                            } @else if (buttonType === constActionButton.view.type) {
+                            <button type="button" class="btn btn-sm action-btn view"
+                                [title]="constActionButton.view.tooltip"
+                                (click)="_selectedRow(constActionButton.view.type, data)">
+                                <i [class]="constActionButton.view.icon + ' ' + constActionButton.view.type"></i>
+                            </button>
+                            } @else if (buttonType == constActionButton.delete.type) {
+                            <button type="button" class="btn btn-sm action-btn"
+                                [title]="constActionButton.delete.tooltip"
+                                (click)="_selectedRow(constActionButton.delete.type, data)">
+                                <i [class]="constActionButton.delete.icon + ' ' + constActionButton.delete.type"></i>
+                            </button>
+                            } @else if (buttonType == constActionButton.download.type) {
+                            <button type="button" class="btn btn-sm action-btn download"
+                                [title]="getDownloadTitle(data)"
+                                (click)="_selectedRow(constActionButton.download.type, isDownloadDisabled(data) ? '' : data)">
+                                <i [class]="getIconClass(data)" [ngClass]="getBadgeClass(data)"></i>
+                            </button>
+                            } @else if (buttonType == constActionButton.newWindow.type) {
+                            <button type="button" class="btn btn-sm action-btn"
+                                [title]="constActionButton.newWindow.tooltip"
+                                [disabled]="data?.process_status !== 'Completed'"
+                                (click)="_selectedRow(constActionButton.newWindow.type, data)">
+                                <i [class]="constActionButton.newWindow.icon + ' ' + constActionButton.newWindow.type"
+                                    [ngClass]="getBadgeClass(data)"></i>
+                            </button>
+                            }@else if (buttonType === constActionButton.history.type) {
+                                <button type="button" class="btn btn-sm action-btn edit"
+                                    [title]="constActionButton.history.tooltip"
+                                    (click)="_selectedRow(constActionButton.history.type, data)">
+                                    <i [class]="constActionButton.history.icon + ' ' + constActionButton.history.type"></i>
+                                </button>
+                                }
+                            }
+                        </div>
+                        }
+                    </td>
+                    } @else if (column.type === 'badge') {
+                    <td>
+                        <div class="badge-status-wrap">
+                            <span class="status" [style.color]="data[column.data] | badgeColorPipe"
+                                [style.background-color]="(data[column.data] | badgeColorPipe: 0.16)">
+                                {{ data[column.data] || '-' }}
+                            </span>
+                        </div>
+                    </td>
+                    } @else if(column.type === 'statusDropdown'){
+                        <td [width]="250">
+                            <app-singleselect-dropdown id="status-drop-list" titleName="Select"
+                            [(ngModel)]=" data[column.data]"
+                            (selectedData)="selectedStatusDropItem($event,data)" [items]="statusList"
+                           ></app-singleselect-dropdown>
+                        </td> 
+                    }@else if(column.type === 'hyperLink'){
+                        <td>
+                            <a href="javscript:void(0)" (click)="gotoRouter(column,data)"  class="text-info"><span class="txt "
+                                [title]="data[column.data]">{{(data[column.data] || '-') | titleCasePipe | defaultIfNull:'-'}}</span></a>
+                        </td>
+                    }
+                    }
+                </tr>
+                }
+                } @else {
+                <tr>
+                    <td [attr.colspan]="tableConfig['columns'].length + 1" class="no-data-available">No records
+                        found!...</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer-wrap">
+        <div class="paginator-wrap">
+            <div class="row">
+                <div class="col-6">
+                    <div class="cout">
+                        <div class="first">
+                            Showing
+                        </div>
+                        <div class="page-drp">
+                            <select [(ngModel)]="limit" (change)="goToFirstPage(true)" class="page-box">
+                                @for (limit of pageRowSizeList; track limit) {
+                                <option [value]="limit">{{ limit }}</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="first">
+                            of <a class="second">{{totalNoOfRecords}}</a> Records
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <ul class="pagination">
+                        <!-- First Page Button -->
+                        <li class="page-item me-2" [class.disabled]="activePage === 1">
+                            <a class="page-link" (click)="goToFirstPage()" aria-label="First">
+                                <span aria-hidden="true">&laquo;&laquo;</span>
+                            </a>
+                        </li>
+
+                        <!-- Previous Page Button -->
+                        <li class="page-item" [class.disabled]="activePage === 1">
+                            <a class="page-link" (click)="changePage((activePage == 1) ? activePage : (activePage-1))"
+                                aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+
+                        <!-- Page Numbers -->
+                        <li *ngFor="let page of pageNumberList" class="page-item">
+                            <a class="page-link" [class.active]="activePage == page"
+                                (click)="changePage(page)">{{page}}</a>
+                        </li>
+
+                        <!-- Next Page Button -->
+                        <li class="page-item mx-2" [class.disabled]="activePage === totalPages">
+                            <a class="page-link" aria-label="Next"
+                                (click)="changePage((activePage == pageNumberList.length) ? activePage : (activePage + 1))">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+
+                        <!-- Last Page Button -->
+                        <li class="page-item" [class.disabled]="activePage === totalPages">
+                            <a class="page-link" (click)="goToLastPage()" aria-label="Last">
+                                <span aria-hidden="true">&raquo;&raquo;</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+<ng-template #modalTemplate let-c="close" let-d="dismiss">
+  <div class="job-modal">
+    <div class="modal-body">
+      <div class="header-wrap d-flex align-items-center justify-content-between">
+        <h4 class="title">Tag Job</h4>
+
+        <button type="button" class="btn export-btn" (click)="closeModal()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div>
+        <label for="tob-title" class="form-label">Select Job</label>
+        <app-singleselect-dropdown class="filter-select me-2" [style.width]="'220px'" titleName="Select"
+        [items]="jobManagementToolList" [(drpModel)]="jobTool">
+      </app-singleselect-dropdown>
+      </div>
+      <div>
+        <label for="tob-title" class="form-label">Add Job Code/Job Title</label>
+        <!-- <input type="text" class="form-control form-input" id="tob-title" placeholder="Enter Job Code"> -->
+        <app-singleselect-dropdown #singleSelect id="personalDetails-permanentAddress-state" titleName="Job"
+        [items]="jobList" [(ngModel)]="jobId"></app-singleselect-dropdown>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-submit" (click)="onSubmit()">Save to Job</button>
+    </div>
+  </div>
+</ng-template>
+
+<app-message-modal (onConfirmEventEmitter)="onConfirm()" [messageInput]="modalMessage" #messageModal></app-message-modal>

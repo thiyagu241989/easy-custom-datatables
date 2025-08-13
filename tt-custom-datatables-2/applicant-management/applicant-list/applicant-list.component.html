@@ -1,0 +1,61 @@
+<div class="applicant-list-wrap">
+  <div class="header d-flex align-items-center justify-content-between">
+    <div class="title-with-back-button">
+      <button class="btn btn-sm btn-primary" (click)="commonService.goBack()"><i class="bi bi-backspace"></i> Back</button>
+      <span class="col-wrap ms-2">
+        <button class="btn btn-sm btn-primary me-2" (click)="onClickColumns()"><i class="bi bi-list-check"></i></button>
+        <div [hidden]="!showColumnList()" class="col-list">
+          <app-dt-column (outputEmitter)="initializeColumn(); hideColumns()" [columns]="columns"></app-dt-column>
+        </div>
+      </span>
+      <h5 class="gbl-title mt-1">Applicant List</h5>
+    </div>
+   
+   
+
+    <div class="controls d-flex align-items-center">
+      <!-- <form [formGroup]="mulitFormSelect" onsubmit="" class="controls d-flex align-items-center">
+        <app-clientside-multiselect-dropdown [items]="getColumnList" [width]="'400px'" formControlName="applicant_column"  (selectedData)="selectedColumns($event)"></app-clientside-multiselect-dropdown>
+        <button class="btn gbl-icon-btn me-2" type="button" title="Save columns" (click)="saveColumns()">
+          <i class="bi bi-save"></i>
+        </button>
+      </form>
+     -->
+
+      <!-- <app-singleselect-dropdown class="filter-select me-2" [style.width]="'220px'" titleName="Job"
+        [items]="jobManagementToolList" [(drpModel)]="jobTool">
+      </app-singleselect-dropdown> -->
+
+      <button type="button" class="btn gbl-go-btn me-2" (click)="openJobModal()">Tag Job</button>
+
+      <!-- <button type="button" class="btn gbl-go-btn me-2" (click)="sendMail()">Send Mail</button> -->
+
+      <div class="gbl-search me-2">
+        <input type="text" class="search-input" placeholder="Search" (input)="onSearchInput($event.target)">
+        <i class="bi bi-search search-icon"></i>
+      </div>
+
+      <button class="btn gbl-icon-btn me-2">
+        <i class="bi bi-box-arrow-up-right"></i>
+      </button>
+
+      <button class="btn gbl-icon-btn me-2">
+        <i class="bi bi-download"></i>
+      </button>
+
+      <button class="btn gbl-icon-content-btn" routerLink="./applicant">
+        <i class="bi bi-plus-lg"></i> New Applicant
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <app-data-table #dataTable [DTConfig]="DTConfig" (selectedRow)="onSelectedRow($event)"  (checkedDataRowList)="checkedRow($event)"></app-data-table>
+    <app-delete-confirmation-modal (deleteEmitter)="deleteTableRow($event)" #deleteConfirmationModalComponent>
+    </app-delete-confirmation-modal>
+    <app-job-modal [applicantId]="applicantId" [applicantIds]="applicantIds" (deleteEmitter)="deleteTableRow($event)" #jobModalComponent>
+    </app-job-modal>
+  </div>
+</div>
+
+<app-message-modal (onConfirmEventEmitter)="onConfirm()" [messageInput]="modalMessage" #messageModal></app-message-modal>
